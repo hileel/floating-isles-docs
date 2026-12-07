@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Floating Isles / 海上浮岛</title>
+<style>
+  :root { --bg: #f6fafb; --card: #ffffff; --text: #102a38; --muted: #526a78; --accent: #0f9aa0; --border: #e1eef1; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #08151d; --card: #0e202b; --text: #ebf5f7; --muted: #98b4c2; --accent: #38d6dc; --border: #1a3342; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; padding: 28px 16px 64px; }
+  .wrap { max-width: 740px; margin: 0 auto; }
+  .langs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .langs button { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer; }
+  .langs button.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px; box-shadow: 0 6px 24px rgba(0,0,0,.04); }
+  h1 { margin: 0 0 6px; font-size: 26px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+  h2 { font-size: 17px; margin: 24px 0 8px; color: var(--accent); }
+  p, li { font-size: 15px; }
+  ul { padding-left: 20px; }
+  a { color: var(--accent); text-decoration: none; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langs" id="langBar">
+    <button data-lang="zh-Hans">简体中文</button>
+    <button data-lang="en">English</button>
+    <button data-lang="zh-Hant">繁體中文</button>
+    <button data-lang="ja">日本語</button>
+    <button data-lang="ko">한국어</button>
+  </div>
+  <div class="card" id="content"></div>
+  <footer><a href="support.html">Support / 技术支持</a> · © 2026 Floating Isles (hileel)</footer>
+</div>
+<script>
+const COPY = {
+  "zh-Hans": {
+    title: "隐私政策",
+    meta: "应用名称：海上浮岛（Floating Isles） · 更新日期：2026年12月7日",
+    sections: [
+      ["1. 零数据收集承诺", "「海上浮岛」是一款离线优先的 3D 放下手机专注应用。我们不收集、不存储、不出售，也不会向任何第三方服务器传输你的个人身份信息、使用记录或专注数据。"],
+      ["2. 本地数据存储", "你的浮岛布局、专注时长记录、成就勋章与偏好设置仅保存在你本机的系统沙盒与 App Group（用于桌面小组件、锁屏小组件与灵动岛实时同步）中，卸载应用后本地数据将由 iOS 系统自动清除。"],
+      ["3. 屏幕使用时间与系统通知", "如果你开启了可选的「屏幕使用时间」应用封锁功能，所选应用名单仅通过苹果 FamilyControls 系统加密令牌保存在本机，本应用无法读取或上传你的具体应用名称与使用历史。本地通知仅用于在你的设备上提醒专注完成。"],
+      ["4. 无广告与无第三方追踪", "本应用为买断制应用，不含任何广告 SDK、第三方统计 SDK 或跨 App 追踪代码。"],
+      ["5. 联系我们", "如对隐私政策有任何疑问，请发邮件至 <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>。"]
+    ]
+  },
+  "en": {
+    title: "Privacy Policy",
+    meta: "App: Floating Isles · Effective Date: December 7, 2026",
+    sections: [
+      ["1. Zero Data Collection", "Floating Isles is an offline-first 3D put-down focus app. We do not collect, store, sell, or transmit any personal information, focus history, or analytics to external servers."],
+      ["2. On-Device Storage Only", "Your islands, focus duration records, achievements, and preferences remain strictly on your iPhone inside Apple's app sandbox and local App Group container (used solely to sync Home Screen Widgets, Lock Screen Widgets, and Live Activities)."],
+      ["3. Screen Time & Local Notifications", "If you optionally enable Screen Time app blocking, your selected apps are stored solely as encrypted Apple FamilyControls tokens on-device. Floating Isles cannot read or upload your app names or usage history. Notifications are scheduled locally on your device."],
+      ["4. No Ads or Tracking", "Floating Isles contains zero ads, zero third-party analytics SDKs, and zero cross-app tracking."],
+      ["5. Contact", "Questions about privacy? Email us at <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>."]
+    ]
+  },
+  "zh-Hant": {
+    title: "隱私權政策",
+    meta: "應用名稱：海上浮島（Floating Isles） · 更新日期：2026年12月7日",
+    sections: [
+      ["1. 零資料收集承諾", "「海上浮島」是一款離線優先的 3D 放下手機專注應用。我們不收集、不儲存、不出售，亦不會向任何第三方伺服器傳輸你的個人資訊或專注紀錄。"],
+      ["2. 僅限本機儲存", "你的浮島佈局、專注時長、成就勳章與設定僅儲存在你的 iPhone 本機沙盒與 App Group 中（用於小工具與即時動態同步）。"],
+      ["3. 螢幕使用時間與本機通知", "若你開啟可選的「螢幕使用時間」應用封鎖功能，名單僅透過 Apple FamilyControls 加密權杖保存於本機，本應用無法讀取或上傳你的應用名稱與使用紀錄。"],
+      ["4. 無廣告與無追蹤", "本應用不含任何廣告、第三方統計 SDK 或跨 App 追蹤。"],
+      ["5. 聯絡我們", "如有任何隱私疑問，請來信 <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>。"]
+    ]
+  },
+  "ja": {
+    title: "プライバシーポリシー",
+    meta: "アプリ名：海に浮かぶ島（Floating Isles） · 発効日：2026年12月7日",
+    sections: [
+      ["1. データ非収集の約束", "「海に浮かぶ島」はオフライン完結型の3D集中アプリです。個人情報・集中履歴・利用統計を収集、保存、販売、外部送信することは一切ありません。"],
+      ["2. 端末内のみに保存", "島の配置、集中記録、実績、設定はすべてお客様のiPhone内（ウィジェットおよびライブアクティビティ同期用のApp Groupを含む）にのみ保存されます。"],
+      ["3. スクリーンタイムとローカル通知", "任意のスクリーンタイム制限機能を有効にした場合、選択したアプリはAppleの暗号化トークンとして端末内のみに保持され、アプリ名や利用履歴を読み取ったり送信したりすることはありません。"],
+      ["4. 広告・トラッキングなし", "広告SDKやサードパーティ解析、トラッキングは一切含まれていません。"],
+      ["5. お問い合わせ", "ご質問は <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a> までご連絡ください。"]
+    ]
+  },
+  "ko": {
+    title: "개인정보 처리방침",
+    meta: "앱 이름: 바다 위 섬 (Floating Isles) · 시행일: 2026년 12월 7일",
+    sections: [
+      ["1. 개인정보 미수집 원칙", "'바다 위 섬'은 오프라인 우선 3D 집중 앱입니다. 개인정보, 집중 기록 또는 분석 데이터를 수집·저장·판매·외부 전송하지 않습니다."],
+      ["2. 기기 내 단독 저장", "섬 배치, 집중 시간, 업적 및 설정은 오직 사용자의 iPhone 내부(위젯 및 실시간 현황 동기화용 App Group 포함)에만 저장됩니다."],
+      ["3. 스크린 타임 및 로컬 알림", "선택적 스크린 타임 앱 차단 기능을 사용하는 경우, 선택한 앱 목록은 Apple FamilyControls 암호화 토큰으로 기기에만 보관되며 앱 이름이나 사용 기록을 읽거나 업로드하지 않습니다."],
+      ["4. 광고 및 추적 없음", "광고, 제3자 분석 SDK 또는 앱 간 추적 코드가 전혀 포함되어 있지 않습니다."],
+      ["5. 문의하기", "개인정보 관련 문의는 <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a> 으로 연락해 주세요."]
+    ]
+  }
+};
+function pickLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && COPY[q]) return q;
+  const nav = (navigator.language || "en").toLowerCase();
+  if (nav.startsWith("zh-tw") || nav.startsWith("zh-hk") || nav.startsWith("zh-hant")) return "zh-Hant";
+  if (nav.startsWith("zh")) return "zh-Hans";
+  if (nav.startsWith("ja")) return "ja";
+  if (nav.startsWith("ko")) return "ko";
+  return "en";
+}
+function render(lang) {
+  const d = COPY[lang] || COPY["en"];
+  document.documentElement.lang = lang;
+  document.getElementById("content").innerHTML = `<h1>${d.title}</h1><div class="meta">${d.meta}</div>` +
+    d.sections.map(([h, p]) => `<h2>${h}</h2><p>${p}</p>`).join("");
+  document.querySelectorAll("#langBar button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+}
+document.querySelectorAll("#langBar button").forEach(b => b.addEventListener("click", () => render(b.dataset.lang)));
+render(pickLang());
+</script>
+</body>
+</html>

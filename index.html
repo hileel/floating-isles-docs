@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support — Floating Isles / 海上浮岛</title>
+<style>
+  :root { --bg: #f6fafb; --card: #ffffff; --text: #102a38; --muted: #526a78; --accent: #0f9aa0; --border: #e1eef1; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #08151d; --card: #0e202b; --text: #ebf5f7; --muted: #98b4c2; --accent: #38d6dc; --border: #1a3342; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; padding: 28px 16px 64px; }
+  .wrap { max-width: 740px; margin: 0 auto; }
+  .langs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .langs button { border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer; }
+  .langs button.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px; box-shadow: 0 6px 24px rgba(0,0,0,.04); }
+  h1 { margin: 0 0 6px; font-size: 26px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+  h2 { font-size: 17px; margin: 22px 0 8px; color: var(--accent); }
+  p { font-size: 15px; }
+  a { color: var(--accent); text-decoration: none; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langs" id="langBar">
+    <button data-lang="zh-Hans">简体中文</button>
+    <button data-lang="en">English</button>
+    <button data-lang="zh-Hant">繁體中文</button>
+    <button data-lang="ja">日本語</button>
+    <button data-lang="ko">한국어</button>
+  </div>
+  <div class="card" id="content"></div>
+  <footer><a href="privacy.html">Privacy Policy / 隐私政策</a> · © 2026 Floating Isles (hileel)</footer>
+</div>
+<script>
+const COPY = {
+  "zh-Hans": {
+    title: "技术支持与常见问题",
+    meta: "海上浮岛（Floating Isles） · 3D 放下手机专注家园",
+    sections: [
+      ["如何长出新的海上房屋？", "点击底部「放下手机 · 扩展海域」，选择专注主题与时长并锁屏放下手机。专注进度跨次累计，达到当前门槛后海面会自动浮现新房屋并连起木栈道；每满 6 座陆地房还会进化成全新主题岛屿。"],
+      ["为什么有时完成一次专注没有立刻长出新房？", "随着海域规模扩大，建造门槛会从 20 分钟/座逐步递进至 40 / 60 / 90 分钟/座。每次专注的时长都会完整累计，不会浪费，累计满门槛后即刻诞生新房屋。"],
+      ["如何切换应用语言？", "应用默认跟随 iOS 系统语言，支持简体中文、English、繁體中文、日本語、한국어。你也可以在 App 内「设置 → 通用 → 语言」一键跳转到系统设置单独切换。"],
+      ["联系开发者", "如遇任何问题或功能建议，欢迎发送邮件至 <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>，我们通常会在 24 小时内回复。"]
+    ]
+  },
+  "en": {
+    title: "Support & FAQ",
+    meta: "Floating Isles · 3D Put-Down Focus Archipelago",
+    sections: [
+      ["How do new floating houses grow?", "Tap 'Put Down Phone · Grow Isles', pick a focus theme and duration, and lock your iPhone. Focus time carries over across sessions — every milestone spawns a new coastal house with auto-connecting boardwalks, and every 6 land houses form a new themed island."],
+      ["Why didn't a single session immediately spawn a house?", "As your archipelago expands, the milestone scales from 20m to 40m, 60m, and 90m per house. Every minute you focus is banked safely toward your next house."],
+      ["How do I switch languages?", "Floating Isles follows your iOS system language and supports English, Simplified Chinese, Traditional Chinese, Japanese, and Korean. You can also change it via Settings → General → Language."],
+      ["Contact Support", "Need help or have feedback? Email us at <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a> — we typically respond within 24 hours."]
+    ]
+  },
+  "zh-Hant": {
+    title: "技術支援與常見問題",
+    meta: "海上浮島（Floating Isles） · 3D 放下手機專注家園",
+    sections: [
+      ["如何長出新的海上房屋？", "點擊底部「放下手機 · 擴展海域」，選擇專注主題與時長並鎖定螢幕放下手機。專注進度跨次累計，達成門檻後海面會自動浮現新房屋並架起木棧道。"],
+      ["如何切換語言？", "支援簡體中文、English、繁體中文、日本語與한국어，可在 App 內「設定 → 一般 → 語言」跳轉至系統設定切換。"],
+      ["聯絡我們", "如有任何建議或問題，請來信 <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>。"]
+    ]
+  },
+  "ja": {
+    title: "サポート・よくある質問",
+    meta: "海に浮かぶ島（Floating Isles） · 3Dスマホ離し集中アプリ",
+    sections: [
+      ["新しい家はどのように増えますか？", "「スマホを置く」からテーマと時間を選び、画面をロックして集中してください。集中時間は次回へ繰り越され、基準に達すると新しい家が海から現れて木橋で繋がります。"],
+      ["言語を切り替えるには？", "アプリ内の「設定 → 一般 → 言語」からiOS設定を開き、お好みの言語を選択できます。"],
+      ["お問い合わせ", "不具合やご要望は <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a> までお気軽にご連絡ください。"]
+    ]
+  },
+  "ko": {
+    title: "지원 및 자주 묻는 질문",
+    meta: "바다 위 섬 (Floating Isles) · 3D 폰 내려놓기 집중 앱",
+    sections: [
+      ["새로운 집은 어떻게 생기나요?", "'폰 내려놓기'에서 테마와 시간을 선택하고 화면을 잠그면 집중 시간이 누적됩니다. 기준을 채우면 바다 위에 새 집이 떠오르고 자동으로 목교가 연결됩니다."],
+      ["언어는 어떻게 변경하나요?", "앱 내 '설정 → 일반 → 언어'를 눌러 iOS 설정에서 이 앱의 언어를 변경할 수 있습니다."],
+      ["문의하기", "문의나 제안은 <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a> 으로 보내주세요."]
+    ]
+  }
+};
+function pickLang() {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && COPY[q]) return q;
+  const nav = (navigator.language || "en").toLowerCase();
+  if (nav.startsWith("zh-tw") || nav.startsWith("zh-hk") || nav.startsWith("zh-hant")) return "zh-Hant";
+  if (nav.startsWith("zh")) return "zh-Hans";
+  if (nav.startsWith("ja")) return "ja";
+  if (nav.startsWith("ko")) return "ko";
+  return "en";
+}
+function render(lang) {
+  const d = COPY[lang] || COPY["en"];
+  document.documentElement.lang = lang;
+  document.getElementById("content").innerHTML = `<h1>${d.title}</h1><div class="meta">${d.meta}</div>` +
+    d.sections.map(([h, p]) => `<h2>${h}</h2><p>${p}</p>`).join("");
+  document.querySelectorAll("#langBar button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+}
+document.querySelectorAll("#langBar button").forEach(b => b.addEventListener("click", () => render(b.dataset.lang)));
+render(pickLang());
+</script>
+</body>
+</html>
